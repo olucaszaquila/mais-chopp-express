@@ -71,6 +71,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/produtos" className="hover:text-brand">
+                Produtos e pedidos
+              </Link>
+            </li>
+            <li>
               <Link href="/pedidos" className="hover:text-brand">
                 Pedido para empresas
               </Link>

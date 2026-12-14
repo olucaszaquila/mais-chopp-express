@@ -65,8 +65,8 @@ export default function HomePage() {
               <strong className="text-brand">Brahma, Heineken e Pabst</strong> para bares, restaurantes, festas e eventos.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/pedidos">
-                Pedido para empresas <ArrowIcon />
+              <ButtonLink href="/produtos">
+                Fazer pedido <ArrowIcon />
               </ButtonLink>
               <WhatsAppButton variant="outline" message="Olá! Vim pelo site e quero um orçamento de chopp." label="Orçamento no WhatsApp" />
             </div>

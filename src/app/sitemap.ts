@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     page("/", 1, "weekly"),
+    page("/produtos", 0.9, "weekly"),
     page("/pedidos", 0.9),
     page("/chopp-para-bares-e-restaurantes", 0.9),
     page("/chopp-para-eventos", 0.9),

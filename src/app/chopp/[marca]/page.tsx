@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { ProductCard } from "@/components/cart/ProductCard";
+import { products } from "@/lib/products";
 import { ArrowIcon, CheckIcon } from "@/components/icons";
 import { ButtonLink, CtaBand, PageHero, WhatsAppButton } from "@/components/ui";
 import { brands, cities } from "@/lib/content";
@@ -50,10 +52,25 @@ export default async function MarcaPage({ params }: PageProps<"/chopp/[marca]">)
         lead={brand.description}
       >
         <WhatsAppButton message={`Olá! Quero um orçamento de chopp ${brand.name}.`} label={`Pedir chopp ${brand.name}`} />
-        <ButtonLink href="/pedidos" variant="outline">
-          Pedido para empresas
+        <ButtonLink href="#comprar" variant="outline">
+          Ver barris
         </ButtonLink>
       </PageHero>
+
+      <section id="comprar" className="container-page mt-16 scroll-mt-24" aria-labelledby="comprar-titulo">
+        <h2 id="comprar-titulo" className="font-display text-3xl">
+          Peça chopp {brand.name}
+        </h2>
+        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {products
+            .filter((p) => p.brand.slug === brand.slug)
+            .map((p) => (
+              <li key={p.id}>
+                <ProductCard product={p} />
+              </li>
+            ))}
+        </ul>
+      </section>
 
       <section className="container-page mt-16 grid gap-10 md:grid-cols-2">
         <div>

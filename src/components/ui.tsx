@@ -130,7 +130,7 @@ export function FaqList({ items, withSchema = true }: { items: Faq[]; withSchema
 
 export function CtaBand({
   title = "Bora pedir aquele chopp gelado?",
-  text = "Fale com a gente no WhatsApp ou monte o pedido da sua empresa em poucos cliques.",
+  text = "Monte seu pedido no site e finalize pelo WhatsApp, ou fale direto com a gente.",
 }: {
   title?: string;
   text?: string;
@@ -145,10 +145,10 @@ export function CtaBand({
           <div className="mt-8 flex flex-wrap gap-3">
             <WhatsAppButton variant="dark" message="Olá! Vim pelo site e quero fazer um pedido de chopp." />
             <Link
-              href="/pedidos"
+              href="/produtos"
               className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-6 py-3.5 font-extrabold transition hover:bg-ink hover:text-brand"
             >
-              Pedido para empresas <ArrowIcon />
+              Montar pedido <ArrowIcon />
             </Link>
           </div>
         </div>

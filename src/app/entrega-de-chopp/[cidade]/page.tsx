@@ -51,8 +51,8 @@ export default async function CidadePage({ params }: PageProps<"/entrega-de-chop
         lead={city.intro}
       >
         <WhatsAppButton message={`Olá! Quero chopp em ${city.name}.`} label={`Pedir chopp em ${city.name}`} />
-        <ButtonLink href="/pedidos" variant="outline">
-          Pedido para empresas
+        <ButtonLink href="/produtos" variant="outline">
+          Montar pedido
         </ButtonLink>
       </PageHero>
 

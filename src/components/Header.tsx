@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { CartButton } from "./cart/CartButton";
 
 export const navLinks = [
+  { href: "/produtos", label: "Produtos" },
   { href: "/chopp-para-bares-e-restaurantes", label: "Para empresas" },
   { href: "/chopp-para-eventos", label: "Eventos e festas" },
-  { href: "/chopp", label: "Marcas" },
   { href: "/entrega-de-chopp", label: "Cidades" },
   { href: "/perguntas-frequentes", label: "Dúvidas" },
   { href: "/contato", label: "Contato" },
@@ -38,11 +39,12 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <Link
-            href="/pedidos"
-            className="whitespace-nowrap rounded-full bg-brand px-4 py-2.5 text-sm font-extrabold text-ink transition hover:bg-brand-light"
+            href="/produtos"
+            className="hidden whitespace-nowrap rounded-full bg-brand px-4 py-2.5 text-sm font-extrabold text-ink transition hover:bg-brand-light sm:inline-block"
           >
             Fazer pedido
           </Link>
+          <CartButton />
 
           {/* Menu mobile sem JavaScript: <details> nativo. */}
           <details className="group relative xl:hidden">
@@ -65,6 +67,11 @@ export function Header() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link href="/chopp" className="block rounded-xl px-4 py-3 font-semibold hover:bg-white/5 hover:text-brand">
+                    Marcas
+                  </Link>
+                </li>
                 <li>
                   <Link href="/sobre" className="block rounded-xl px-4 py-3 font-semibold hover:bg-white/5 hover:text-brand">
                     Sobre nós

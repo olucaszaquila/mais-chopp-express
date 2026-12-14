@@ -15,6 +15,7 @@ npm run build && npm start
 | --- | --- |
 | Dados da empresa (WhatsApp, endereço, horário, CNPJ, domínio) | `src/lib/site.ts` |
 | Marcas, cidades atendidas, tamanhos de barril, FAQ | `src/lib/content.ts` |
+| Produtos e preços | `src/lib/products.ts` |
 | Cores e fontes | `src/app/globals.css` (`@theme`) |
 | Dados estruturados (schema.org) | `src/lib/schema.ts` |
 
@@ -39,6 +40,10 @@ Os campos `null` em `src/lib/site.ts` não aparecem no site enquanto não forem 
 4. Validar os dados estruturados em https://search.google.com/test/rich-results.
 5. Rodar o PageSpeed Insights na URL publicada.
 
-## Pedidos B2B
+## Produtos, carrinho e pedidos
 
-`/pedidos` valida o CNPJ (aceita o formato alfanumérico de 2026) e abre o WhatsApp com o pedido já formatado. Nenhum dado é armazenado. Para mandar os pedidos para e-mail ou ERP, troque o `handleSubmit` de `src/components/OrderForm.tsx` por uma Server Action.
+- Catálogo: `src/lib/products.ts` (marca × tamanho de barril). Preencha `prices` para exibir preço e total em R$; sem preço, aparece "Preço sob consulta".
+- Carrinho: `src/lib/cart.ts`, salvo no `localStorage` do navegador (sobrevive a recarregar a página e sincroniza entre abas).
+- Páginas: `/produtos` (catálogo), `/carrinho` (revisão + dados do cliente, fora do Google), `/pedidos` (landing B2B com os produtos) e os barris de cada marca em `/chopp/[marca]`.
+- Não há checkout no site: "Finalizar no WhatsApp" monta a mensagem (`src/lib/order-message.ts`) e abre a conversa com a empresa. Para PJ, o CNPJ é validado (aceita o formato alfanumérico de 2026). Nada é armazenado no servidor.
+- Para gravar pedidos (e-mail, planilha, ERP) no futuro, troque o `handleSubmit` de `src/components/cart/CartView.tsx` por uma Server Action.

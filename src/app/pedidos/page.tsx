@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { OrderForm } from "@/components/OrderForm";
+import { ProductCard } from "@/components/cart/ProductCard";
 import { CheckIcon } from "@/components/icons";
-import { PageHero, WhatsAppButton } from "@/components/ui";
+import { ButtonLink, PageHero, WhatsAppButton } from "@/components/ui";
 import { pageMetadata } from "@/lib/metadata";
+import { products } from "@/lib/products";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pedido de Chopp para Empresas (CNPJ)",
@@ -20,11 +21,27 @@ export default function PedidosPage() {
         crumbs={[{ name: "Pedido para empresas", path: "/pedidos" }]}
         eyebrow="Pessoa jurídica"
         title="Pedido de chopp para empresas"
-        lead="Monte o pedido do seu bar, restaurante ou empresa em poucos cliques. Ele chega organizado no nosso WhatsApp e a nossa equipe confirma preço, disponibilidade e horário de entrega."
-      />
-      <div className="container-page mt-12 grid gap-12 lg:grid-cols-[1fr_20rem]">
-        <OrderForm />
-        <aside className="h-fit space-y-6 rounded-3xl border border-white/10 bg-ink-soft p-7 lg:sticky lg:top-24">
+        lead="Adicione os barris ao carrinho e finalize informando o CNPJ. O pedido chega organizado no nosso WhatsApp e a equipe confirma preço, disponibilidade e horário de entrega."
+      >
+        <ButtonLink href="/carrinho">Ver carrinho</ButtonLink>
+        <WhatsAppButton variant="outline" message="Olá! Tenho um CNPJ e quero fazer um pedido de chopp." label="Falar com um consultor" />
+      </PageHero>
+
+      <div className="container-page mt-12 grid gap-10 lg:grid-cols-[1fr_18rem]">
+        <section aria-labelledby="barris">
+          <h2 id="barris" className="font-display text-3xl">
+            Escolha os barris
+          </h2>
+          <ul className="mt-6 grid gap-5 sm:grid-cols-2">
+            {products.map((p) => (
+              <li key={p.id}>
+                <ProductCard product={p} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <aside className="h-fit space-y-5 rounded-3xl border border-white/10 bg-ink-soft p-7 lg:sticky lg:top-24">
           <h2 className="font-display text-2xl text-brand">Vantagens para empresas</h2>
           <ul className="space-y-3">
             {perks.map((p) => (
@@ -33,8 +50,7 @@ export default function PedidosPage() {
               </li>
             ))}
           </ul>
-          <p className="text-sm text-foam/70">Prefere falar direto com a gente?</p>
-          <WhatsAppButton variant="outline" message="Olá! Tenho um CNPJ e quero fazer um pedido de chopp." />
+          <ButtonLink href="/carrinho">Finalizar pedido</ButtonLink>
         </aside>
       </div>
     </>

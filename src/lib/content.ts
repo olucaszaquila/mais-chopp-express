@@ -146,7 +146,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Como faço um pedido?",
-    a: "Empresas podem montar o pedido na página de pedidos do site, que envia tudo organizado para o nosso WhatsApp. Para eventos, é só chamar no WhatsApp com a data, o local e a quantidade estimada.",
+    a: "Na página de produtos, adicione os barris ao carrinho e clique em finalizar: o pedido abre pronto no nosso WhatsApp, com os itens e os dados de entrega. Não há pagamento no site; nossa equipe confirma preço, disponibilidade e horário com você.",
   },
   {
     q: "Posso retirar o chopp no local?",
