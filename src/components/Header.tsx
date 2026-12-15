@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { CartButton } from "./cart/CartButton";
+import { MobileMenu } from "./MobileMenu";
 
 export const navLinks = [
   { href: "/produtos", label: "Produtos" },
@@ -10,6 +11,12 @@ export const navLinks = [
   { href: "/localizacao", label: "Localização" },
   { href: "/perguntas-frequentes", label: "Dúvidas" },
   { href: "/contato", label: "Contato" },
+];
+
+const mobileLinks = [
+  ...navLinks,
+  { href: "/chopp", label: "Marcas" },
+  { href: "/sobre", label: "Sobre nós" },
 ];
 
 export function Header() {
@@ -47,40 +54,7 @@ export function Header() {
           </Link>
           <CartButton />
 
-          {/* Menu mobile sem JavaScript: <details> nativo. */}
-          <details className="group relative xl:hidden">
-            <summary
-              className="grid size-11 cursor-pointer list-none place-content-center rounded-full border border-white/15 [&::-webkit-details-marker]:hidden"
-              aria-label="Abrir menu"
-            >
-              <span className="block h-0.5 w-5 bg-foam transition group-open:translate-y-[3px] group-open:rotate-45" />
-              <span className="mt-1 block h-0.5 w-5 bg-foam transition group-open:-translate-y-[3px] group-open:-rotate-45" />
-            </summary>
-            <nav
-              aria-label="Menu"
-              className="absolute right-0 top-14 w-64 rounded-2xl border border-white/10 bg-ink-soft p-2 shadow-2xl"
-            >
-              <ul>
-                {navLinks.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className="block rounded-xl px-4 py-3 font-semibold hover:bg-white/5 hover:text-brand">
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link href="/chopp" className="block rounded-xl px-4 py-3 font-semibold hover:bg-white/5 hover:text-brand">
-                    Marcas
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/sobre" className="block rounded-xl px-4 py-3 font-semibold hover:bg-white/5 hover:text-brand">
-                    Sobre nós
-                  </Link>
-                </li>
-              </ul>
-            </nav>
-          </details>
+          <MobileMenu links={mobileLinks} />
         </div>
       </div>
     </header>
