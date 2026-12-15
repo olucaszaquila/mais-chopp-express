@@ -95,6 +95,6 @@ export const faqs: Faq[] = [
   },
   {
     q: "Posso retirar o chopp no local?",
-    a: "Sim. Você pode retirar o chopp na nossa loja, na Av. Washington Luiz, 247, Centro de Itanhaém. Fale com a gente pelo WhatsApp para confirmar o horário de retirada.",
+    a: "Sim. Você pode retirar o chopp na nossa loja, na Av. Washington Luiz, 247, Centro de Itanhaém. A loja abre de terça a domingo (segunda fechado): ter a qui das 10h às 18h, sex das 10h às 19h, sáb das 9h às 20h e dom das 9h às 14h.",
   },
 ];

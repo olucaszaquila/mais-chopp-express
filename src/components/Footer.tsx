@@ -43,11 +43,14 @@ export function Footer() {
                 </address>
               </a>
             </li>
-            {openingHours && (
-              <li className="flex items-center gap-2 text-foam/85">
-                <ClockIcon className="size-4" /> {openingHours.label}
-              </li>
-            )}
+            <li className="flex items-start gap-2 text-foam/85">
+              <ClockIcon className="mt-0.5 size-4 shrink-0" />
+              <span>
+                {openingHours.label}
+                <br />
+                Segunda: fechado
+              </span>
+            </li>
           </ul>
         </div>
 

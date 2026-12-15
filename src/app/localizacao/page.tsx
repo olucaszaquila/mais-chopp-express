@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MapEmbed } from "@/components/MapEmbed";
+import { OpeningHours } from "@/components/OpeningHours";
 import { CheckIcon, ClockIcon, PinIcon, TruckIcon, WhatsAppIcon } from "@/components/icons";
 import { ButtonLink, CtaBand, FaqList, PageHero, SectionTitle, WhatsAppButton } from "@/components/ui";
 import { cities, type Faq } from "@/lib/content";
@@ -43,7 +44,7 @@ const localFaqs: Faq[] = [
 ];
 
 export default function LocalizacaoPage() {
-  const { address, openingHours } = site;
+  const { address } = site;
   const card = "flex gap-4 rounded-3xl border border-white/10 bg-ink-soft p-6";
 
   return (
@@ -61,7 +62,7 @@ export default function LocalizacaoPage() {
         <ButtonLink href={mapsDirectionsUrl()}>
           <PinIcon /> Como chegar
         </ButtonLink>
-        <WhatsAppButton variant="outline" message="Olá! Quero passar na loja da Mais Chopp Express. Qual o horário de hoje?" label="Confirmar horário" />
+        <WhatsAppButton variant="outline" message="Olá! Quero passar na loja da Mais Chopp Express para retirar chopp." label="Avisar que vou passar" />
       </PageHero>
 
       <section className="container-page mt-12 grid gap-5 md:grid-cols-[1fr_1.3fr]" aria-labelledby="endereco">
@@ -85,9 +86,9 @@ export default function LocalizacaoPage() {
           </div>
           <div className={card}>
             <ClockIcon className="size-8 shrink-0 text-brand" />
-            <div>
+            <div className="flex-1">
               <h2 className="font-display text-2xl">Horário</h2>
-              <p className="mt-1 text-lg">{openingHours?.label ?? "Confirme o horário de atendimento pelo WhatsApp."}</p>
+              <OpeningHours className="mt-3" />
             </div>
           </div>
           <a href={whatsappLink()} rel="noopener" className={`${card} transition hover:border-brand`}>

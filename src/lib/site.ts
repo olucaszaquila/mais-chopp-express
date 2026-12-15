@@ -4,7 +4,7 @@
  *
  * Campos marcados com TODO ainda não foram confirmados com a Mais Chopp Express.
  * Enquanto estiverem `null`, o site simplesmente não exibe aquela informação.
- * Preencher horário, CEP e coordenadas é o que mais melhora o SEO local (Google Maps).
+ * Preencher CEP e coordenadas ajuda ainda mais no SEO local (Google Maps).
  */
 
 export const site = {
@@ -52,10 +52,27 @@ export const site = {
     lng: number | null;
   },
 
-  // TODO: horários reais. Formato schema.org: dias em inglês, horário 24h.
-  openingHours: null as null | {
-    label: string; // como aparece no site, ex.: "Seg a Sáb, 9h às 22h"
-    spec: { days: string[]; opens: string; closes: string }[];
+  // Horário da loja (mesmo do Perfil da Empresa no Google). Mantenha os dois em sincronia.
+  openingHours: {
+    /** Versão curta (rodapé). */
+    label: "Ter a Qui 10h–18h · Sex 10h–19h · Sáb 9h–20h · Dom 9h–14h",
+    /** Tabela dia a dia, de segunda a domingo; `null` = fechado. */
+    week: [
+      { day: "Segunda-feira", hours: null },
+      { day: "Terça-feira", hours: "10h às 18h" },
+      { day: "Quarta-feira", hours: "10h às 18h" },
+      { day: "Quinta-feira", hours: "10h às 18h" },
+      { day: "Sexta-feira", hours: "10h às 19h" },
+      { day: "Sábado", hours: "9h às 20h" },
+      { day: "Domingo", hours: "9h às 14h" },
+    ] as { day: string; hours: string | null }[],
+    /** Formato schema.org (Google): dias em inglês, horário 24h. */
+    spec: [
+      { days: ["Tuesday", "Wednesday", "Thursday"], opens: "10:00", closes: "18:00" },
+      { days: ["Friday"], opens: "10:00", closes: "19:00" },
+      { days: ["Saturday"], opens: "09:00", closes: "20:00" },
+      { days: ["Sunday"], opens: "09:00", closes: "14:00" },
+    ],
   },
 
   brands: ["Brahma", "Heineken", "Pabst"] as const,

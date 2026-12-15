@@ -55,12 +55,9 @@ export default function HomePage() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(244,188,33,0.22),transparent_55%)]">
-        <div className="container-page grid items-center gap-10 py-14 md:grid-cols-[1.2fr_1fr] md:py-24">
+        <div className="container-page grid items-center gap-10 py-14 md:grid-cols-[1.1fr_1fr] md:py-20">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-4 py-1.5 text-sm font-bold text-brand">
-              <PinIcon className="size-4" /> Itanhaém · Baixada Santista
-            </p>
-            <h1 className="mt-6 font-display text-5xl leading-[0.95] md:text-7xl">
+            <h1 className="font-display text-5xl leading-[0.95] md:text-7xl">
               Distribuidora de chopp <span className="text-brand">em Itanhaém</span>
             </h1>
             <p className="mt-6 max-w-xl text-xl leading-relaxed text-foam/85">
@@ -81,7 +78,7 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
-          <ChoppGlass className="mx-auto aspect-[32/38] w-full max-w-sm" />
+          <ChoppGlass className="mx-auto aspect-[32/38] w-full max-w-sm md:max-w-md lg:max-w-lg" />
         </div>
       </section>
 

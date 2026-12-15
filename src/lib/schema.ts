@@ -39,14 +39,12 @@ export function localBusinessSchema() {
         geo: { "@type": "GeoCoordinates", latitude: address.lat, longitude: address.lng },
       }),
     hasMap: mapsSearchUrl(),
-    ...(openingHours && {
-      openingHoursSpecification: openingHours.spec.map((s) => ({
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: s.days,
-        opens: s.opens,
-        closes: s.closes,
-      })),
-    }),
+    openingHoursSpecification: openingHours.spec.map((s) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: s.days,
+      opens: s.opens,
+      closes: s.closes,
+    })),
     areaServed: [
       { "@type": "AdministrativeArea", name: "Baixada Santista" },
       { "@type": "AdministrativeArea", name: "Litoral Sul de São Paulo" },

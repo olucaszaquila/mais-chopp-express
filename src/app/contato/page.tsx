@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ClockIcon, InstagramIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
+import { OpeningHours } from "@/components/OpeningHours";
 import { ButtonLink, PageHero, WhatsAppButton } from "@/components/ui";
 import { pageMetadata } from "@/lib/metadata";
 import { mapsDirectionsUrl, site, whatsappLink } from "@/lib/site";
@@ -11,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function ContatoPage() {
-  const { address, openingHours } = site;
+  const { address } = site;
   const card = "flex gap-4 rounded-3xl border border-white/10 bg-ink-soft p-7";
   return (
     <>
@@ -66,9 +67,9 @@ export default function ContatoPage() {
 
         <div className={card}>
           <ClockIcon className="size-8 shrink-0 text-brand" />
-          <div>
-            <h3 className="font-display text-2xl">Horário</h3>
-            <p className="mt-1 text-lg">{openingHours?.label ?? "Consulte nosso horário pelo WhatsApp."}</p>
+          <div className="flex-1">
+            <h3 className="font-display text-2xl">Horário da loja</h3>
+            <OpeningHours className="mt-3" />
           </div>
         </div>
       </section>
