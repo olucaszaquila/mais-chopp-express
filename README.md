@@ -14,8 +14,9 @@ npm run build && npm start
 | O quê | Arquivo |
 | --- | --- |
 | Dados da empresa (WhatsApp, endereço, horário, CNPJ, domínio) | `src/lib/site.ts` |
-| Marcas, cidades atendidas, tamanhos de barril, FAQ | `src/lib/content.ts` |
+| Marcas, região de entrega, tamanhos de barril, FAQ | `src/lib/content.ts` |
 | Produtos e preços | `src/lib/products.ts` |
+| Agenda de eventos (`/eventos`) | `src/lib/events.ts` |
 | Cores e fontes | `src/app/globals.css` (`@theme`) |
 | Dados estruturados (schema.org) | `src/lib/schema.ts` |
 
@@ -23,13 +24,15 @@ npm run build && npm start
 
 Os campos `null` em `src/lib/site.ts` não aparecem no site enquanto não forem preenchidos.
 
-- [ ] **Endereço do ponto físico** + link do Google Maps (o que mais pesa no SEO local)
+- [x] Endereço da loja: Av. Washington Luiz, 247, Centro, Itanhaém/SP
+- [ ] CEP, coordenadas e horário de atendimento da loja (`src/lib/site.ts`)
+- [ ] Confirmar com a empresa horários e detalhes dos eventos de novembro (o post só traz cidade, local e datas) e cadastrar os próximos em `src/lib/events.ts`
 - [ ] **Horário de funcionamento**
 - [ ] Razão social e CNPJ
 - [ ] Domínio definitivo (`NEXT_PUBLIC_SITE_URL`, hoje `https://www.maischoppexpress.com.br`)
 - [ ] Logo oficial em vetor (SVG): o logo atual é uma recriação tipográfica
 - [ ] Fotos reais (fachada, barris, eventos) para a home e as páginas de serviço
-- [ ] Confirmar cidades atendidas, tamanhos de barril, chopeira/equipamento e pedido mínimo
+- [ ] Confirmar até onde vai a entrega/instalação, tamanhos de barril, chopeira/equipamento e pedido mínimo
 - [ ] História real para a página "Sobre"
 
 ## Depois de publicar

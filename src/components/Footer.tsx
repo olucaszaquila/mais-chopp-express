@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { ClockIcon, InstagramIcon, PinIcon, WhatsAppIcon } from "./icons";
-import { site, whatsappLink } from "@/lib/site";
+import { mapsSearchUrl, site, whatsappLink } from "@/lib/site";
 import { brands, cities } from "@/lib/content";
 
 export function Footer() {
@@ -32,16 +32,17 @@ export function Footer() {
                 <InstagramIcon className="size-4" /> {site.instagram.handle}
               </a>
             </li>
-            {address && (
-              <li className="flex items-start gap-2 text-foam/85">
-                <PinIcon className="mt-0.5 size-4 shrink-0" />
+            <li className="flex items-start gap-2 text-foam/85">
+              <PinIcon className="mt-0.5 size-4 shrink-0" />
+              <a href={mapsSearchUrl()} rel="noopener" className="hover:text-brand">
                 <address className="not-italic">
                   {address.street} — {address.neighborhood}
                   <br />
-                  {address.city}/{address.state} · CEP {address.postalCode}
+                  {address.city}/{address.state}
+                  {address.postalCode && ` · CEP ${address.postalCode}`}
                 </address>
-              </li>
-            )}
+              </a>
+            </li>
             {openingHours && (
               <li className="flex items-center gap-2 text-foam/85">
                 <ClockIcon className="size-4" /> {openingHours.label}
@@ -66,8 +67,13 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/chopp-para-eventos" className="hover:text-brand">
-                Para festas e eventos
+              <Link href="/calculadora-de-chopp" className="hover:text-brand">
+                Calculadora de chopp
+              </Link>
+            </li>
+            <li>
+              <Link href="/eventos" className="hover:text-brand">
+                Agenda de eventos
               </Link>
             </li>
             <li>
@@ -84,16 +90,13 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="font-display text-lg text-brand">Onde entregamos</h2>
-          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-foam/85">
-            {cities.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/entrega-de-chopp/${c.slug}`} className="hover:text-brand">
-                  {c.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <h2 className="font-display text-lg text-brand">Entrega e instalação</h2>
+          <p className="mt-4 text-sm leading-relaxed text-foam/85">
+            Loja em Itanhaém. Entregamos e instalamos a chopeira em {cities.map((c) => c.name).join(", ").replace(/, ([^,]*)$/, " e $1")}.
+          </p>
+          <Link href="/localizacao" className="mt-3 inline-block text-sm font-bold text-brand hover:underline">
+            Ver localização
+          </Link>
         </div>
       </div>
 

@@ -39,7 +39,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 26, fontWeight: 800, letterSpacing: 10 }}>EXPRESS</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 30, color: "#f4bc21", fontWeight: 700 }}>Baixada Santista · SP</div>
+          <div style={{ fontSize: 30, color: "#f4bc21", fontWeight: 700 }}>Itanhaém · Baixada Santista</div>
           <div style={{ fontSize: 70, fontWeight: 900, lineHeight: 1.02, marginTop: 12 }}>Chopp gelado com preço de fábrica</div>
           <div style={{ fontSize: 30, marginTop: 24, opacity: 0.85 }}>Distribuidor oficial Brahma · Heineken · Pabst</div>
         </div>

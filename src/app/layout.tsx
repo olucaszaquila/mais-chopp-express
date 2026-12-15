@@ -14,15 +14,17 @@ const lilita = Lilita_One({ subsets: ["latin"], weight: "400", variable: "--font
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Mais Chopp Express | Distribuidora de Chopp na Baixada Santista",
+    default: "Mais Chopp Express | Distribuidora de Chopp em Itanhaém e Baixada Santista",
     template: "%s | Mais Chopp Express",
   },
   description: site.description,
   applicationName: site.name,
   keywords: [
     "distribuidora de chopp",
+    "chopp Itanhaém",
+    "distribuidora de chopp Itanhaém",
     "chopp Baixada Santista",
-    "chopp Santos",
+    "chopp litoral sul",
     "chopp Brahma",
     "chopp Heineken",
     "chopp Pabst",

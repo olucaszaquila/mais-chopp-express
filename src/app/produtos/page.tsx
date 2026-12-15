@@ -10,7 +10,7 @@ import { products } from "@/lib/products";
 export const metadata: Metadata = pageMetadata({
   title: "Comprar Chopp na Baixada Santista — Barris Brahma, Heineken e Pabst",
   description:
-    "Monte seu pedido de chopp: barris de Brahma, Heineken e Pabst para bares, restaurantes e festas em Santos e região. Finalize pelo WhatsApp em poucos cliques.",
+    "Monte seu pedido de chopp: barris de Brahma, Heineken e Pabst para bares, restaurantes e festas em Itanhaém e região. Finalize pelo WhatsApp em poucos cliques.",
   path: "/produtos",
 });
 
@@ -32,6 +32,9 @@ export default function ProdutosPage() {
             </li>
           ))}
         </ol>
+        <Link href="/calculadora-de-chopp" className="inline-flex w-full items-center gap-2 text-sm font-bold text-brand hover:underline">
+          Não sabe quantos litros pedir? Use a calculadora <ArrowIcon />
+        </Link>
       </PageHero>
 
       {brands.map((b) => (

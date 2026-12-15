@@ -4,7 +4,7 @@
  *
  * Campos marcados com TODO ainda não foram confirmados com a Mais Chopp Express.
  * Enquanto estiverem `null`, o site simplesmente não exibe aquela informação.
- * Preencher endereço e horário é o que mais melhora o SEO local (Google Maps).
+ * Preencher horário, CEP e coordenadas é o que mais melhora o SEO local (Google Maps).
  */
 
 export const site = {
@@ -14,7 +14,7 @@ export const site = {
   shortName: "+Chopp",
   tagline: "Chopp gelado com preço de fábrica",
   description:
-    "Distribuidora de chopp na Baixada Santista. Distribuidor oficial Brahma, Heineken e Pabst. Chopp gelado com preço de fábrica para bares, restaurantes, eventos e aniversários.",
+    "Distribuidora de chopp em Itanhaém, com entrega e instalação de chopeira em toda a região. Distribuidor oficial Brahma, Heineken e Pabst: chopp gelado com preço de fábrica para bares, restaurantes, festas e eventos.",
 
   // TODO: confirmar domínio definitivo (pode ser sobrescrito por NEXT_PUBLIC_SITE_URL).
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.maischoppexpress.com.br").replace(/\/$/, ""),
@@ -33,16 +33,23 @@ export const site = {
     url: "https://www.instagram.com/mais_chopp_express/",
   },
 
-  // TODO: endereço do ponto de atendimento físico.
-  address: null as null | {
-    street: string; // ex.: "Rua X, 123"
+  // Ponto comercial (único). Atendimento no balcão e retirada de barris.
+  address: {
+    street: "Av. Washington Luiz, 247",
+    neighborhood: "Centro",
+    city: "Itanhaém",
+    state: "SP",
+    postalCode: null, // TODO: confirmar CEP exato
+    lat: null, // TODO: coordenadas do perfil no Google Maps
+    lng: null,
+  } as {
+    street: string;
     neighborhood: string;
     city: string;
     state: "SP";
-    postalCode: string;
-    lat?: number;
-    lng?: number;
-    mapsUrl?: string; // link do Google Maps (perfil da empresa)
+    postalCode: string | null;
+    lat: number | null;
+    lng: number | null;
   },
 
   // TODO: horários reais. Formato schema.org: dias em inglês, horário 24h.
@@ -57,7 +64,17 @@ export const site = {
 export const whatsappLink = (message?: string) =>
   `https://wa.me/${site.whatsapp.number}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 
+/** Endereço em uma linha, no formato que o Google Maps entende. */
+export const addressLine = () => {
+  const a = site.address;
+  return `${a.street} - ${a.neighborhood}, ${a.city} - ${a.state}`;
+};
+
+export const mapsSearchUrl = () => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressLine())}`;
+export const mapsDirectionsUrl = () => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addressLine())}`;
+export const mapsEmbedUrl = () => `https://www.google.com/maps?q=${encodeURIComponent(addressLine())}&output=embed`;
+
 export const absoluteUrl = (path = "/") => `${site.url}${path === "/" ? "" : path}`;
 
 /** Data da última revisão de conteúdo (usada no sitemap). Atualize ao mudar textos. */
-export const CONTENT_UPDATED_AT = "2026-12-13";
+export const CONTENT_UPDATED_AT = "2026-12-15";

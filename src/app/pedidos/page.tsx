@@ -8,7 +8,7 @@ import { products } from "@/lib/products";
 export const metadata: Metadata = pageMetadata({
   title: "Pedido de Chopp para Empresas (CNPJ)",
   description:
-    "Faça o pedido de chopp Brahma, Heineken ou Pabst para o seu bar, restaurante ou empresa na Baixada Santista. Preço de fábrica e entrega programada.",
+    "Faça o pedido de chopp Brahma, Heineken ou Pabst para o seu bar, restaurante ou empresa em Itanhaém e região. Preço de fábrica e entrega programada.",
   path: "/pedidos",
 });
 

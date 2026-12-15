@@ -5,8 +5,9 @@ import { CartButton } from "./cart/CartButton";
 export const navLinks = [
   { href: "/produtos", label: "Produtos" },
   { href: "/chopp-para-bares-e-restaurantes", label: "Para empresas" },
-  { href: "/chopp-para-eventos", label: "Eventos e festas" },
-  { href: "/entrega-de-chopp", label: "Cidades" },
+  { href: "/eventos", label: "Eventos" },
+  { href: "/calculadora-de-chopp", label: "Calculadora" },
+  { href: "/localizacao", label: "Localização" },
   { href: "/perguntas-frequentes", label: "Dúvidas" },
   { href: "/contato", label: "Contato" },
 ];

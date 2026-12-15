@@ -3,13 +3,16 @@ import type { Metadata } from "next";
 import { ChoppGlass } from "@/components/ChoppGlass";
 import { ArrowIcon, CalendarIcon, CheckIcon, HandshakeIcon, MugIcon, PinIcon, TruckIcon } from "@/components/icons";
 import { ButtonLink, CtaBand, FaqList, SectionTitle, WhatsAppButton } from "@/components/ui";
+import { EventCard } from "@/components/EventCard";
 import { brands, cities, faqs } from "@/lib/content";
+import { sortedEvents } from "@/lib/events";
+import { addressLine, mapsDirectionsUrl } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Mais Chopp Express | Distribuidora de Chopp na Baixada Santista",
+  title: "Mais Chopp Express | Distribuidora de Chopp em Itanhaém e Baixada Santista",
   description:
-    "Chopp gelado com preço de fábrica em Santos e toda a Baixada Santista. Distribuidor oficial Brahma, Heineken e Pabst para bares, restaurantes, festas e eventos. Peça pelo WhatsApp.",
+    "Chopp gelado com preço de fábrica em Itanhaém, com entrega e chopeira instalada em toda a Baixada Santista. Distribuidor oficial Brahma, Heineken e Pabst para bares, restaurantes, festas e eventos.",
   path: "/",
   absoluteTitle: true,
 });
@@ -24,8 +27,8 @@ const audiences = [
   {
     icon: CalendarIcon,
     title: "Festas e eventos",
-    text: "Aniversários, casamentos, formaturas e confraternizações. A gente ajuda a calcular quantos litros você precisa.",
-    href: "/chopp-para-eventos",
+    text: "Aniversários, casamentos, formaturas e confraternizações. Use a calculadora para saber quantos litros pedir.",
+    href: "/calculadora-de-chopp",
   },
   {
     icon: HandshakeIcon,
@@ -35,16 +38,16 @@ const audiences = [
   },
   {
     icon: TruckIcon,
-    title: "Entrega na Baixada",
-    text: "De Bertioga a Peruíbe, combinamos dia e horário de entrega direto com você pelo WhatsApp.",
-    href: "/entrega-de-chopp",
+    title: "Entrega e instalação",
+    text: "Saímos de Itanhaém e levamos o chopp com a chopeira instalada para toda a região.",
+    href: "/localizacao",
   },
 ];
 
 const steps = [
   { n: "1", title: "Escolha o chopp", text: "Brahma, Heineken ou Pabst — ou combine as marcas." },
-  { n: "2", title: "Mande o pedido", text: "Pelo formulário para empresas ou direto no WhatsApp." },
-  { n: "3", title: "Receba gelado", text: "Entrega combinada no seu endereço ou retirada no local." },
+  { n: "2", title: "Mande o pedido", text: "Monte o carrinho no site e finalize pelo WhatsApp." },
+  { n: "3", title: "Receba gelado", text: "Entrega com chopeira instalada ou retirada na loja em Itanhaém." },
 ];
 
 export default function HomePage() {
@@ -55,14 +58,14 @@ export default function HomePage() {
         <div className="container-page grid items-center gap-10 py-14 md:grid-cols-[1.2fr_1fr] md:py-24">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-4 py-1.5 text-sm font-bold text-brand">
-              <PinIcon className="size-4" /> Baixada Santista · SP
+              <PinIcon className="size-4" /> Itanhaém · Baixada Santista
             </p>
             <h1 className="mt-6 font-display text-5xl leading-[0.95] md:text-7xl">
-              Distribuidora de chopp <span className="text-brand">na Baixada Santista</span>
+              Distribuidora de chopp <span className="text-brand">em Itanhaém</span>
             </h1>
             <p className="mt-6 max-w-xl text-xl leading-relaxed text-foam/85">
               <strong className="text-foam">Chopp gelado com preço de fábrica.</strong> Distribuidor oficial{" "}
-              <strong className="text-brand">Brahma, Heineken e Pabst</strong> para bares, restaurantes, festas e eventos.
+              <strong className="text-brand">Brahma, Heineken e Pabst</strong> para bares, restaurantes, festas e eventos, com entrega e instalação em toda a região.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/produtos">
@@ -71,7 +74,7 @@ export default function HomePage() {
               <WhatsAppButton variant="outline" message="Olá! Vim pelo site e quero um orçamento de chopp." label="Orçamento no WhatsApp" />
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-foam/80">
-              {["Preço de fábrica", "Distribuidor oficial", "Atendimento no local"].map((t) => (
+              {["Preço de fábrica", "Distribuidor oficial", "Chopeira instalada"].map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <CheckIcon className="size-4 text-brand" /> {t}
                 </li>
@@ -147,24 +150,52 @@ export default function HomePage() {
         </ol>
       </section>
 
-      {/* CIDADES */}
-      <section className="container-page mt-24" aria-labelledby="cidades">
-        <SectionTitle
-          eyebrow="Onde estamos"
-          title={<span id="cidades">Chopp em toda a Baixada Santista</span>}
-          lead="Entregamos nas nove cidades da região. Confira a sua:"
-        />
-        <ul className="mt-8 flex flex-wrap gap-3">
-          {cities.map((c) => (
-            <li key={c.slug}>
-              <Link
-                href={`/entrega-de-chopp/${c.slug}`}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 font-semibold transition hover:border-brand hover:text-brand"
-              >
-                <PinIcon className="size-4" /> Chopp em {c.name}
-              </Link>
-            </li>
-          ))}
+      {/* LOCALIZAÇÃO */}
+      <section className="container-page mt-24" aria-labelledby="onde-estamos">
+        <div className="grid gap-8 rounded-[2rem] border border-white/10 bg-ink-soft p-8 md:grid-cols-[1.3fr_1fr] md:p-12">
+          <div>
+            <SectionTitle
+              eyebrow="Onde estamos"
+              title={<span id="onde-estamos">Loja em Itanhaém, entrega em toda a região</span>}
+              lead="Passe na loja para retirar o seu barril ou receba o chopp com a chopeira instalada na sua festa, bar ou evento."
+            />
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {cities.map((c) => (
+                <li key={c.slug} className="rounded-full border border-white/15 px-4 py-1.5 text-sm font-semibold">
+                  {c.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="flex flex-col justify-center gap-4 rounded-3xl bg-ink p-7">
+            <PinIcon className="size-10 text-brand" />
+            <address className="text-xl font-semibold not-italic">{addressLine()}</address>
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href={mapsDirectionsUrl()}>Como chegar</ButtonLink>
+              <ButtonLink href="/localizacao" variant="outline">
+                Ver detalhes
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* EVENTOS */}
+      <section className="container-page mt-24" aria-labelledby="agenda">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionTitle eyebrow="Agenda" title={<span id="agenda">Por onde a Mais Chopp passa</span>} />
+          <Link href="/eventos" className="inline-flex items-center gap-2 font-bold text-brand hover:underline">
+            Ver todos os eventos <ArrowIcon />
+          </Link>
+        </div>
+        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {sortedEvents()
+            .slice(0, 3)
+            .map((e) => (
+              <li key={e.slug}>
+                <EventCard event={e} headingLevel="h3" />
+              </li>
+            ))}
         </ul>
       </section>
 

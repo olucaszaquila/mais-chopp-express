@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: PageProps<"/chopp/[marca]">):
   const brand = getBrand((await params).marca);
   if (!brand) return {};
   return pageMetadata({
-    title: `Chopp ${brand.name} em Santos e Baixada Santista`,
-    description: `Chopp ${brand.name} (${brand.style}) com preço de fábrica para bares, restaurantes e festas na Baixada Santista. Distribuidor oficial — peça pelo WhatsApp.`,
+    title: `Chopp ${brand.name} em Itanhaém e Baixada Santista`,
+    description: `Chopp ${brand.name} (${brand.style}) com preço de fábrica para bares, restaurantes e festas em Itanhaém e região, com entrega e chopeira instalada. Distribuidor oficial — peça pelo WhatsApp.`,
     path: `/chopp/${brand.slug}`,
   });
 }
@@ -85,16 +85,19 @@ export default async function MarcaPage({ params }: PageProps<"/chopp/[marca]">)
         </div>
         <div className="rounded-3xl border border-white/10 bg-ink-soft p-7">
           <h2 className="font-display text-2xl">Chopp {brand.name} na sua cidade</h2>
-          <p className="mt-2 text-foam/75">Entregamos chopp {brand.name} em toda a Baixada Santista:</p>
+          <p className="mt-2 text-foam/75">
+            Retire na nossa loja em Itanhaém ou receba o chopp {brand.name} com a chopeira instalada em:
+          </p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {cities.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/entrega-de-chopp/${c.slug}`} className="inline-block rounded-full border border-white/15 px-4 py-1.5 text-sm font-semibold hover:border-brand hover:text-brand">
-                  {c.name}
-                </Link>
+              <li key={c.slug} className="rounded-full border border-white/15 px-4 py-1.5 text-sm font-semibold">
+                {c.name}
               </li>
             ))}
           </ul>
+          <Link href="/localizacao" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">
+            Ver localização da loja <ArrowIcon />
+          </Link>
         </div>
       </section>
 

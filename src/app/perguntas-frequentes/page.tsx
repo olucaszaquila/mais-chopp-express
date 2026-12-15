@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Perguntas Frequentes sobre Chopp",
   description:
-    "Tire suas dúvidas: marcas de chopp, pedidos para CNPJ, quantos litros por pessoa, cidades atendidas na Baixada Santista e retirada no local.",
+    "Tire suas dúvidas: marcas de chopp, pedidos para CNPJ, quantos litros por pessoa, loja em Itanhaém, região atendida e retirada no local.",
   path: "/perguntas-frequentes",
 });
 

@@ -6,7 +6,7 @@ const ogImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Mais Chopp Express — Distribuidora de chopp na Baixada Santista",
+  alt: "Mais Chopp Express — Distribuidora de chopp em Itanhaém e Baixada Santista",
 };
 
 /**

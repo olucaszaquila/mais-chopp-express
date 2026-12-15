@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { ClockIcon, InstagramIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
 import { ButtonLink, PageHero, WhatsAppButton } from "@/components/ui";
 import { pageMetadata } from "@/lib/metadata";
-import { site, whatsappLink } from "@/lib/site";
+import { mapsDirectionsUrl, site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contato e Endereço",
-  description: `Fale com a Mais Chopp Express pelo WhatsApp ${site.whatsapp.display} ou visite nosso ponto de atendimento na Baixada Santista.`,
+  description: `Fale com a Mais Chopp Express pelo WhatsApp ${site.whatsapp.display} ou visite nossa loja na Av. Washington Luiz, 247, Centro de Itanhaém.`,
   path: "/contato",
 });
 
@@ -19,7 +19,7 @@ export default function ContatoPage() {
         crumbs={[{ name: "Contato", path: "/contato" }]}
         eyebrow="Fale com a gente"
         title="Contato"
-        lead="Pedidos, orçamentos e dúvidas: o jeito mais rápido é o WhatsApp. Também temos atendimento presencial no nosso ponto."
+        lead="Pedidos, orçamentos e dúvidas: o jeito mais rápido é o WhatsApp. Também atendemos no balcão da nossa loja em Itanhaém."
       >
         <WhatsAppButton message="Olá! Vim pelo site da Mais Chopp Express." />
       </PageHero>
@@ -46,25 +46,21 @@ export default function ContatoPage() {
         <div className={card}>
           <PinIcon className="size-8 shrink-0 text-brand" />
           <div>
-            <h3 className="font-display text-2xl">Atendimento no local</h3>
-            {address ? (
-              <>
-                <address className="mt-1 text-lg not-italic">
-                  {address.street} — {address.neighborhood}
-                  <br />
-                  {address.city}/{address.state} · CEP {address.postalCode}
-                </address>
-                {address.mapsUrl && (
-                  <div className="mt-4">
-                    <ButtonLink href={address.mapsUrl} variant="outline">
-                      Ver no Google Maps
-                    </ButtonLink>
-                  </div>
-                )}
-              </>
-            ) : (
-              <p className="mt-1 text-foam/80">Chame no WhatsApp para receber o endereço do nosso ponto de atendimento.</p>
-            )}
+            <h3 className="font-display text-2xl">Loja em Itanhaém</h3>
+            <address className="mt-1 text-lg not-italic">
+              {address.street} — {address.neighborhood}
+              <br />
+              {address.city}/{address.state}
+              {address.postalCode && ` · CEP ${address.postalCode}`}
+            </address>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <ButtonLink href={mapsDirectionsUrl()} variant="outline">
+                Como chegar
+              </ButtonLink>
+              <ButtonLink href="/localizacao" variant="outline">
+                Localização
+              </ButtonLink>
+            </div>
           </div>
         </div>
 

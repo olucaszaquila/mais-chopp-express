@@ -7,7 +7,7 @@ import { serviceSchema } from "@/lib/schema";
 
 const title = "Chopp para Bares e Restaurantes na Baixada Santista";
 const description =
-  "Distribuidora de chopp para bares, restaurantes, quiosques e casas de show em Santos e região. Brahma, Heineken e Pabst com preço de fábrica e entrega programada.";
+  "Distribuidora de chopp para bares, restaurantes, quiosques e casas de show em Itanhaém e região. Brahma, Heineken e Pabst com preço de fábrica e entrega programada.";
 const path = "/chopp-para-bares-e-restaurantes";
 
 export const metadata: Metadata = pageMetadata({ title, description, path });
@@ -27,7 +27,7 @@ const benefits = [
   },
   {
     title: "Atendimento próximo",
-    text: "Somos da Baixada Santista. Fala com a gente no WhatsApp ou passe no nosso ponto.",
+    text: "Somos de Itanhaém. Fale com a gente no WhatsApp ou passe na nossa loja, no Centro.",
   },
 ];
 

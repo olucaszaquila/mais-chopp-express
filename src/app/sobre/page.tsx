@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Sobre a Mais Chopp Express",
   description:
-    "Conheça a Mais Chopp Express: distribuidora de chopp da Baixada Santista, distribuidor oficial Brahma, Heineken e Pabst, com atendimento no local e entrega na região.",
+    "Conheça a Mais Chopp Express: distribuidora de chopp de Itanhaém, distribuidor oficial Brahma, Heineken e Pabst, com loja no Centro e entrega com chopeira instalada na região.",
   path: "/sobre",
 });
 
@@ -18,7 +18,7 @@ export default function SobrePage() {
         crumbs={[{ name: "Sobre nós", path: "/sobre" }]}
         eyebrow="Quem somos"
         title="Sobre a Mais Chopp Express"
-        lead="Uma distribuidora de chopp da Baixada Santista com um objetivo simples: chopp gelado, de marca boa, com preço de fábrica."
+        lead="Uma distribuidora de chopp de Itanhaém com um objetivo simples: chopp gelado, de marca boa, com preço de fábrica."
       />
       <section className="container-page mt-12 grid items-start gap-12 md:grid-cols-[1fr_auto]">
         <div className="prose-chopp max-w-3xl">
@@ -30,8 +30,9 @@ export default function SobrePage() {
           </p>
           <h2>Atendimento de perto</h2>
           <p>
-            Além da entrega em toda a Baixada Santista, temos atendimento ao cliente no nosso ponto físico, onde você pode
-            tirar dúvidas, combinar pedidos e retirar o seu chopp.
+            Nossa loja fica na Av. Washington Luiz, 247, no Centro de Itanhaém. Lá você tira dúvidas, combina pedidos e
+            retira o seu chopp. Para festas e eventos, saímos de Itanhaém e levamos o chopp com a chopeira instalada em
+            toda a região, do litoral sul à Baixada Santista.
           </p>
           <h2>Para quem a gente trabalha</h2>
           <ul>

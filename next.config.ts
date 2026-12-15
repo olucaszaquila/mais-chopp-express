@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
+  // Páginas antigas: cidades viraram /localizacao e eventos virou agenda + calculadora.
+  async redirects() {
+    return [
+      { source: "/entrega-de-chopp", destination: "/localizacao", permanent: true },
+      { source: "/entrega-de-chopp/:cidade", destination: "/localizacao", permanent: true },
+      { source: "/chopp-para-eventos", destination: "/calculadora-de-chopp", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

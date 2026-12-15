@@ -48,77 +48,22 @@ export const brands: Brand[] = [
 /** TODO: confirmar tamanhos de barril disponíveis por marca. */
 export const kegSizes = [30, 50] as const;
 
-export type City = {
-  slug: string;
-  name: string;
-  intro: string;
-  areas: string[];
-};
+/**
+ * Região atendida com entrega e instalação de chopeira (a loja fica só em Itanhaém).
+ * Ordem: da mais próxima para a mais distante. TODO: confirmar até onde a entrega vai.
+ */
+export type City = { slug: string; name: string };
 
 export const cities: City[] = [
-  {
-    slug: "santos",
-    name: "Santos",
-    intro:
-      "Em Santos, levamos chopp gelado para bares da orla, restaurantes, quiosques e festas em toda a cidade — da Ponta da Praia ao Centro Histórico.",
-    areas: ["Gonzaga", "Boqueirão", "Ponta da Praia", "Embaré", "Aparecida", "Centro"],
-  },
-  {
-    slug: "sao-vicente",
-    name: "São Vicente",
-    intro:
-      "Em São Vicente, atendemos bares e quiosques da orla do Itararé e do Gonzaguinha, além de aniversários e confraternizações em toda a cidade.",
-    areas: ["Itararé", "Gonzaguinha", "Centro", "Vila Valença", "Parque Bitaru"],
-  },
-  {
-    slug: "guaruja",
-    name: "Guarujá",
-    intro:
-      "No Guarujá, o chopp chega gelado para a temporada: quiosques, bares de praia, casas de veraneio e eventos nas principais praias da cidade.",
-    areas: ["Pitangueiras", "Enseada", "Astúrias", "Tombo", "Vicente de Carvalho"],
-  },
-  {
-    slug: "praia-grande",
-    name: "Praia Grande",
-    intro:
-      "Em Praia Grande, abastecemos bares, restaurantes e festas ao longo de toda a orla, com entrega combinada para o dia e horário do seu evento.",
-    areas: ["Boqueirão", "Guilhermina", "Aviação", "Tupi", "Ocian", "Caiçara"],
-  },
-  {
-    slug: "cubatao",
-    name: "Cubatão",
-    intro:
-      "Em Cubatão, atendemos bares, restaurantes e confraternizações de empresas, com chopp Brahma, Heineken e Pabst direto da distribuidora.",
-    areas: ["Centro", "Vila Nova", "Jardim Casqueiro", "Vila Natal"],
-  },
-  {
-    slug: "bertioga",
-    name: "Bertioga",
-    intro:
-      "Em Bertioga, levamos chopp para casas de temporada, condomínios, bares e eventos — perfeito para festas de fim de ano e feriados no litoral.",
-    areas: ["Riviera de São Lourenço", "Centro", "Indaiá", "Maitinga"],
-  },
-  {
-    slug: "mongagua",
-    name: "Mongaguá",
-    intro:
-      "Em Mongaguá, atendemos quiosques, bares e festas particulares com chopp gelado e preço de fábrica.",
-    areas: ["Centro", "Agenor de Campos", "Vera Cruz", "Itaóca"],
-  },
-  {
-    slug: "itanhaem",
-    name: "Itanhaém",
-    intro:
-      "Em Itanhaém, o chopp vai até o seu bar, restaurante ou evento — de casamentos a aniversários na praia.",
-    areas: ["Centro", "Suarão", "Cibratel", "Belas Artes"],
-  },
-  {
-    slug: "peruibe",
-    name: "Peruíbe",
-    intro:
-      "Em Peruíbe, atendemos bares, pousadas e festas com chopp das melhores marcas, combinando a entrega diretamente pelo WhatsApp.",
-    areas: ["Centro", "Guaraú", "Oásis", "Stella Maris"],
-  },
+  { slug: "itanhaem", name: "Itanhaém" },
+  { slug: "peruibe", name: "Peruíbe" },
+  { slug: "mongagua", name: "Mongaguá" },
+  { slug: "praia-grande", name: "Praia Grande" },
+  { slug: "sao-vicente", name: "São Vicente" },
+  { slug: "santos", name: "Santos" },
+  { slug: "cubatao", name: "Cubatão" },
+  { slug: "guaruja", name: "Guarujá" },
+  { slug: "bertioga", name: "Bertioga" },
 ];
 
 export type Faq = { q: string; a: string };
@@ -134,15 +79,15 @@ export const faqs: Faq[] = [
   },
   {
     q: "Fazem chopp para festas, aniversários e casamentos?",
-    a: "Sim. Atendemos eventos particulares e corporativos em toda a Baixada Santista. Informe a data, o local e o número de convidados que ajudamos a calcular a quantidade ideal de chopp.",
+    a: "Sim. Atendemos eventos particulares e corporativos em Itanhaém e região, com entrega e instalação da chopeira. Informe a data, o local e o número de convidados que ajudamos a calcular a quantidade ideal de chopp.",
   },
   {
     q: "Quantos litros de chopp preciso para minha festa?",
-    a: "Uma boa média é de 1 a 1,5 litro por convidado que bebe, para uma festa de 4 a 5 horas. Em dias quentes ou festas mais longas, considere até 2 litros por pessoa. Use a calculadora na página de eventos para ter uma estimativa.",
+    a: "Uma boa média é de 1 a 1,5 litro por convidado que bebe, para uma festa de 4 a 5 horas. Em dias quentes ou festas mais longas, considere até 2 litros por pessoa. Use a nossa calculadora de chopp para ter uma estimativa e já sair com a sugestão de barris.",
   },
   {
     q: "Quais cidades vocês atendem?",
-    a: "Atendemos a Baixada Santista: Santos, São Vicente, Guarujá, Praia Grande, Cubatão, Bertioga, Mongaguá, Itanhaém e Peruíbe. Confirme disponibilidade de entrega para o seu endereço pelo WhatsApp.",
+    a: "Nossa loja fica em Itanhaém e fazemos entrega e instalação de chopeira em Itanhaém, Peruíbe, Mongaguá, Praia Grande e nas demais cidades da Baixada Santista. Confirme a disponibilidade para o seu endereço pelo WhatsApp.",
   },
   {
     q: "Como faço um pedido?",
@@ -150,6 +95,6 @@ export const faqs: Faq[] = [
   },
   {
     q: "Posso retirar o chopp no local?",
-    a: "Sim, temos atendimento ao cliente no nosso ponto físico. Fale com a gente pelo WhatsApp para confirmar o horário de retirada.",
+    a: "Sim. Você pode retirar o chopp na nossa loja, na Av. Washington Luiz, 247, Centro de Itanhaém. Fale com a gente pelo WhatsApp para confirmar o horário de retirada.",
   },
 ];
